@@ -56,10 +56,10 @@ RUN set -e; cd /usr/local/bin; \
     chmod +x scons s sdn srn sddn sd sdd sr srd srr mkor mkorn mkod mkodn mkordn
 
 # Aliases, cd shortcuts and prompt for interactive Docker shells (run as root).
-COPY docker/opendihu_bash_aliases /workspace/.bash_aliases
+COPY docker/opendihu/opendihu_bash_aliases /workspace/.bash_aliases
 RUN echo ". /workspace/.bash_aliases " >> ~/.bashrc
 
 # Build the examples listed in opendihu_examples.txt. 
 ARG OPENDIHU_BUILD_JOBS=4
-COPY docker/opendihu_examples.txt docker/opendihu_build_examples.py /workspace/
+COPY docker/opendihu/opendihu_examples.txt docker/opendihu/opendihu_build_examples.py /workspace/
 RUN python3 /workspace/opendihu_build_examples.py /workspace/opendihu_examples.txt

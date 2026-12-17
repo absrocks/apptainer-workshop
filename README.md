@@ -1,6 +1,6 @@
 # Apptainer Workshop Containers
 
-Container recipes for the Apptainer workshop. Each Dockerfile in [docker/](docker/) is built by GitHub Actions and published to the GitHub Container Registry (GHCR). From there you can pull it with Apptainer and run it on a workstation or an HPC cluster.
+Container recipes for the Apptainer workshop. Each application has its own folder in [docker/](docker/), and its Dockerfile is built by GitHub Actions and published to the GitHub Container Registry (GHCR). From there you can pull it with Apptainer and run it on a workstation or an HPC cluster.
 
 ## Available images
 
@@ -61,8 +61,9 @@ The image is compiled for these NVIDIA GPU generations: V100, T4, RTX 20xx/30xx/
 
 ## Adding another image
 
-1. Add the recipe as `docker/<app>_Dockerfile`.
-2. Add `<app>` to the `matrix.app` list in [.github/workflows/build-and-push.yml](.github/workflows/build-and-push.yml).
+1. Create a folder `docker/<app>/` and add the recipe as `docker/<app>/<app>_Dockerfile`.
+2. Put any files the recipe copies into the image in the same folder. The build runs from the repository root, so refer to them with the full path, for example `COPY docker/<app>/<file> /workspace/`.
+3. Add `<app>` to the `matrix.app` list in [.github/workflows/build-and-push.yml](.github/workflows/build-and-push.yml).
 
 On the next push, GitHub Actions builds the recipe and publishes it as `ghcr.io/absrocks/apptainer-workshop/<app>:latest`.
 
